@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. سارة | تجميل وطب الأسنان الفاخر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark: #121212;
+            --medical-white: #ffffff;
+            --soft-gray: #fcfcfc;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: var(--medical-white); 
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation المتجاوب */
+        nav {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.98);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .logo { font-family: 'Amiri', serif; font-size: clamp(1.2rem, 4vw, 1.8rem); color: var(--gold); }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a {
+            text-decoration: none; color: var(--dark);
+            font-weight: 500; font-size: 0.9rem;
+        }
+
+        /* Hero Section المتجاوب */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 5%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)), 
+                        url('https://images.unsplash.com/photo-1629909608135-ca40f28e578c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content { max-width: 700px; width: 100%; }
+        .hero-content h1 { 
+            font-size: clamp(2rem, 8vw, 3.8rem); 
+            line-height: 1.1; 
+            color: var(--dark); 
+            margin-bottom: 20px; 
+        }
+        .hero-content p { 
+            font-size: clamp(1rem, 2vw, 1.2rem); 
+            color: #666; 
+            margin-bottom: 35px; 
+            max-width: 500px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 16px 45px; background: var(--gold); color: white;
+            border: none; border-radius: 4px; cursor: pointer; 
+            font-size: 1rem; font-weight: 700; text-decoration: none;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+            transition: var(--transition);
+        }
+        .btn-gold:hover { transform: translateY(-3px); background: #b08d4a; }
+
+        /* الأقسام والمربعات المتجاوبة */
+        .section-header { text-align: center; margin: 80px 5% 40px; }
+        .section-header h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--gold); font-family: 'Amiri', serif; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; padding: 0 5% 80px;
+        }
+
+        .card {
+            background: var(--soft-gray); padding: 40px 30px; border-radius: 2px;
+            text-align: center; transition: var(--transition);
+            border: 1px solid #f0f0f0;
+        }
+        .card:hover { background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.05); transform: translateY(-5px); }
+        .card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* قسم الشهادات المتجاوب */
+        .about-wrap {
+            background: #fdfaf5; padding: 80px 5%;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            align-items: center; gap: 60px;
+        }
+        .about-img img { width: 100%; border-radius: 8px; box-shadow: 30px 30px 0 #f4ece1; }
+
+        .badge-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+        .badge { 
+            background: white; border: 1px solid #e0e0e0; padding: 8px 15px;
+            font-size: 0.85rem; border-radius: 4px; display: flex; align-items: center; gap: 8px;
+        }
+
+        /* استمارة الحجز المتجاوبة */
+        .booking-container { padding: 80px 5%; max-width: 900px; margin: 0 auto; }
+        .booking-form {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; background: white; padding: clamp(20px, 5vw, 50px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.08); border-radius: 12px;
+        }
+        .booking-form input, .booking-form select {
+            padding: 15px; border: 1px solid #eee; border-radius: 6px; font-family: 'Tajawal'; font-size: 0.9rem;
+        }
+        .booking-form button {
+            grid-column: 1 / -1; /* يأخذ العرض الكامل */
+            padding: 18px; background: var(--dark); color: white;
+            border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1rem;
+        }
+
+        footer { background: var(--dark); color: #888; padding: 60px 5%; text-align: center; }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-socials a { color: var(--gold); font-size: 1.4rem; transition: var(--transition); }
+        .footer-socials a:hover { color: white; }
+
+        /* Media Queries للهواتف الصغيرة */
+        @media (max-width: 600px) {
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; } /* إخفاء الروابط في الموبايل لتبسيط العرض */
+            .hero { text-align: center; }
+            .hero-content p { margin: 0 auto 30px; }
+            .about-img img { box-shadow: 15px 15px 0 #f4ece1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">د. سارة الجميلي  لطب الأسنان</div>
+        <div class="nav-links">
+            <a href="#services">الخدمات</a>
+            <a href="#booking">الحجز</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>فن الابتسامة، <br> برعاية طبية عالمية.</h1>
+            <p>نجمع بين الدقة الهندسية والجمال الفني لنمنحك الابتسامة التي تستحقها باستخدام أحدث تقنيات الليزر والفينير.</p>
+            <a href="#booking" class="btn-gold">حجز موعد استشارة</a>
+        </div>
+    </section>
+
+    <div class="section-header" id="services">
+        <h2>خدمات العيادة المتخصصة</h2>
+    </div>
+
+    <div class="services-grid">
+        <div class="card" data-aos="fade-up">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>تجميل الأسنان</h3>
+            <p>تصميم ابتسامة هوليوود (Veneers) بأحدث المواد المتينة والطبيعية.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>تبييض احترافي</h3>
+            <p>نتائج فورية وآمنة باستخدام تقنية الزووم والليزر المتقدم.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-gem"></i>
+            <h3>زراعة الأسنان</h3>
+            <p>تعويض دائم ومستقر للأسنان المفقودة بأيدي أمهر الخبراء.</p>
+        </div>
+    </div>
+
+    <section class="about-wrap">
+        <div class="about-img" data-aos="zoom-in">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffce47267a5?auto=format&fit=crop&q=80&w=600" alt="العيادة">
+        </div>
+        <div class="about-content" data-aos="fade-right">
+            <h2 style="font-family: 'Amiri'; font-size: 2.2rem; color: var(--gold); margin-bottom: 20px;">دكتورة سارة <br> خبرة أكاديمية وعملية</h2>
+            <p style="color: #666;">حاصلة على شهادات دولية معتمدة في جراحة وتجميل الأسنان، نلتزم بتوفير بيئة طبية آمنة ومريحة لكل مريض.</p>
+            <div class="badge-list">
+                <div class="badge"><i class="fas fa-check-circle" style="color:var(--gold)"></i> بورد تجميل الأسنان</div>
+                <div class="badge"><i class="fas fa-check-circle" style="color:var(--gold)"></i> عضو الجمعية البريطانية</div>
+                <div class="badge"><i class="fas fa-check-circle" style="color:var(--gold)"></i> 10+ سنوات خبرة</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-header" id="booking">
+        <h2>اطلب موعدك الآن</h2>
+    </div>
+
+    <div class="booking-container">
+        <form class="booking-form" data-aos="fade-up">
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="tel" placeholder="رقم التواصل" required>
+            <select required>
+                <option value="">نوع الخدمة المطلوب</option>
+                <option>فحص دوري</option>
+                <option>تجميل (فينير)</option>
+                <option>تبييض أسنان</option>
+                <option>زراعة أو تقويم</option>
+            </select>
+            <input type="date" required>
+            <button type="submit">تأكيد طلب الحجز</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>© 2026 د. سارة - جميع الحقوق محفوظة</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.5;">تصميم المهندس عمر الحيالي</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
